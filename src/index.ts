@@ -22,7 +22,7 @@ app.use(express.json()); // Parses data as JSON
 app.use(express.text()); // Parses data as text
 app.use(express.urlencoded({ extended: false })); // Parses data as URL-encoded
 
-// Γ£à Handle Invalid JSON Errors
+// ╬ô┬ú├á Handle Invalid JSON Errors
 app.use(
   (
     err: SyntaxError & { status?: number; body?: any },
@@ -56,12 +56,12 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-// Γ£à Handle 404 Routes
+// ╬ô┬ú├á Handle 404 Routes
 app.use((req, res) => {
   return res.status(400).send(failure("Route does not exist"));
 });
 
-// Γ£à Handle Global Errors
+// ╬ô┬ú├á Handle Global Errors
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error("Global Error", err);
 
@@ -92,16 +92,16 @@ databaseConnection(() => {
   const server = app.listen(PORT);
 
   server.on("listening", () => {
-    console.log(`Γ£à Server is running on port ${PORT}`);
+    console.log(`╬ô┬ú├á Server is running on port ${PORT}`);
   });
 
   server.on("error", (err: NodeJS.ErrnoException) => {
     if (err.code === "EADDRINUSE") {
-      console.error(`\nΓ¥î ERROR: Port ${PORT} is already in use!`);
-      console.error(`Γ¥î Another process is using this port. Stop it first.\n`);
+      console.error(`\n╬ô┬Ñ├« ERROR: Port ${PORT} is already in use!`);
+      console.error(`╬ô┬Ñ├« Another process is using this port. Stop it first.\n`);
       process.exit(1);
     } else {
-      console.error("Γ¥î Server error:", err);
+      console.error("╬ô┬Ñ├« Server error:", err);
       process.exit(1);
     }
   });
