@@ -22,7 +22,7 @@ app.use(express.json()); // Parses data as JSON
 app.use(express.text()); // Parses data as text
 app.use(express.urlencoded({ extended: false })); // Parses data as URL-encoded
 
-// ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£Γòæ╬ô├╢┬úΓö£├¡ Handle Invalid JSON Errors
+// Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬ú╬ô├▓├ªΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬úΓö£┬í Handle Invalid JSON Errors
 app.use(
   (
     err: SyntaxError & { status?: number; body?: any },
@@ -56,12 +56,12 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-// ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£Γòæ╬ô├╢┬úΓö£├¡ Handle 404 Routes
+// Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬ú╬ô├▓├ªΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬úΓö£┬í Handle 404 Routes
 app.use((req, res) => {
   return res.status(400).send(failure("Route does not exist"));
 });
 
-// ╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£Γòæ╬ô├╢┬úΓö£├¡ Handle Global Errors
+// Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬ú╬ô├▓├ªΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬úΓö£┬í Handle Global Errors
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   console.error("Global Error", err);
 
@@ -92,16 +92,16 @@ databaseConnection(() => {
   const server = app.listen(PORT);
 
   server.on("listening", () => {
-    console.log(`╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£Γòæ╬ô├╢┬úΓö£├¡ Server is running on port ${PORT}`);
+    console.log(`Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬ú╬ô├▓├ªΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬úΓö£┬í Server is running on port ${PORT}`);
   });
 
   server.on("error", (err: NodeJS.ErrnoException) => {
     if (err.code === "EADDRINUSE") {
-      console.error(`\n╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£├ª╬ô├╢┬úΓö¼┬╜ ERROR: Port ${PORT} is already in use!`);
-      console.error(`╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£├ª╬ô├╢┬úΓö¼┬╜ Another process is using this port. Stop it first.\n`);
+      console.error(`\nΓò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬úΓö£┬¬Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö¼Γò£ ERROR: Port ${PORT} is already in use!`);
+      console.error(`Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬úΓö£┬¬Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö¼Γò£ Another process is using this port. Stop it first.\n`);
       process.exit(1);
     } else {
-      console.error("╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£├ª╬ô├╢┬úΓö¼┬╜ Server error:", err);
+      console.error("Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬úΓö£┬¬Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö¼Γò£ Server error:", err);
       process.exit(1);
     }
   });
